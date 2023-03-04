@@ -20,10 +20,12 @@ Dengan mengimplementasikan struktur data maka kita dapat mengatur data secara ef
 # Tipe - Tipe Struktur Data
 **Secara struktur**, struktur data terbagi menjadi 2 yaitu `linear` dan `non-linear` data structure.
 1. Linear Data Structure, adalah data struktur dengan ciri elemen data disusun secara berurutan secara linear yang mana setiap data melekat pada data selanjutnya atau dan sebelumnya. Contoh dari linear data structure adalah `array`, `queue`, `stack`, dan `linked list`.
+2. Non Linear Data Structure, adalah struktur data yang tidak masuk ke dalam linear data structure. Contoh dari non linear data structure adalah `tree`, dan `graph`
+
 ![](https://alldifferences.net/wp-content/uploads/2020/11/Difference-between-Linear-and-Non-Linear-Data-Structure.png) 
-2. Non Linear Data Structure, adalah struktur data yang tidak masuk ke dalam linear data structure. Contoh dari non linear data structure adalah `tree`, `graph`, 
+
 **Secara waktu pendeklarasian**, struktur data terbagi menjadi `static` dan `dynamic` data structure.
 1. Static Data Structure, melakukan alokasi memori ketika compile time sehingga ukuran dari memori tidak dapat dirubah. Keuntungan dari struktur data ini adalah lebih cepat dalam melakukan pengaksesan data. Contoh : Array
-2. Dynamic Data Structure, melakukan alokasi memori ketika run time atau ketika program berjalan. Dengan menggunakan struktur data ini maka waktu pengaksesan data akan lebih lambat tetapi akan lebih cepat dalam melakukan insert dan delete data.
+2. Dynamic Data Structure, melakukan alokasi memori ketika run time atau ketika program berjalan. Dengan menggunakan struktur data ini maka waktu pengaksesan data akan lebih lambat tetapi akan lebih cepat dalam melakukan insert dan delete data. Contoh : Linked List dan Dynamic Array
 
   
