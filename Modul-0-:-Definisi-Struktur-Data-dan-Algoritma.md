@@ -4,7 +4,7 @@ Struktur data adalah suatu cara untuk menyusun suatu atau sekumpulan data secara
 Contoh:
 ``````
 anam aysa vain --> data yang belum disusun secara sistematis.
-nama sata ivan --> data yang telah disusun secara sistematis dan didapatkan informasi dari data tersebut (informasi)
+nama saya ivan --> data yang telah disusun secara sistematis dan didapatkan informasi dari data tersebut (informasi)
 
 ``````
 Salah satu penerapan dari struktur data adalah untuk mendefinisikan `abstract data type`. 
