@@ -35,3 +35,5 @@ Jika f(n) = $5^2$ + 6n + 12 maka besaran persen running time pada tiap ekspresi 
 
 Dapat dilihat pada tabel di atas, pada ketika jumlah n adalah 1, `12` memiliki presentase running time terbesar tetapi ketika n bertambah besar maka $5n^2$ menjadi ekspresi dengan nilai presentase running time terbesar sedangkan 12 berubah dengan memiliki presentase running yang sangat kecil. Melalui kondisi tersebut, maka untuk melakukan perbandingan algoritma dan struktur data tidak dapat digunakan hanya satu nilai n saja, karena terdapat kemungkinan berubah seperti contoh di atas. 
 
+Karena $5n^2$ mengambil alih mayoritas presentase dari running time, maka tidak akan menjadi masalah ketika `6n` dan `12` dihilangkan. Dengan begitu f(n) saat ini menjadi: f(n) = $5n^2$, dengan menggunakan nilai tersebut maka didapatkan fungsi yang akan menghasilkan nilai yang hampir sama dengan nilai sebenarnya. Hasil yang mendekati nilai sebenarnya tersebut disebut dengan `Asymptotic Complexity`.
+
