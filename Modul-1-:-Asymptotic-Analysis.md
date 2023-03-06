@@ -16,6 +16,22 @@ Secara definisis `Asymptotic Analysis` atau `Analisis Asimtotik` adalah analisis
 2. Jika kita membanfingkan algoritma A dan Algoritma B pada suatu mesin, terdapat kemungkinan hasil pengujian akan berbeda ketika kedua algoritma tersebut diuji di mesin lain. 
 3. Jika patokan kompleksitas waktu adalah running time dalam bentuk satuan waktu, maka spesifikasi dari suatu mesin akan mempengaruhi kecepatan dari sautu algoritma. Algoritma A akan dapat dikatakan cepat jika dijalankan pada mesin dengan spesifikasi tinggi tetapi akan dapat dikatakan lambat jika dijalankan pada mesin dengan spesifikasi rendah. 
 
-Berdasarkan 3 poin di atas maka running time tidaklah praktikal jika digunakan untuk menentukkan time complexity, untuk itu dapat digunakan `Asymptotic Analysis`.
+Berdasarkan 3 poin di atas maka running time tidaklah praktikal jika digunakan untuk menentukkan time complexity, untuk itu dapat digunakan `Asymptotic Analysis`. Berdasarkan asymptotic analysis maka running time dari suatu program dihitung berdasarkan berapa tahapan yang dilakukan oleh suatu algoritma dan struktur data dalam memproses input menjadi output. 
 
 ![](https://www.w3resource.com/w3r_images/java-array-image-exercise-9.png)
+
+Perhatikan contoh di atas, gambar di atas adalah proses melakukan insert data ke dalam sebuah array. Untuk melakukan itu maka diperlukan pergeseran data pada index data baru akan diinsertkan. Pada contoh di atas data akan diisertkan pada index 2, sehingga index 2 dan setelahnya harus bergeser 1 index dan untuk melakukan itu dibutuhkan 3 tahapan. Kemudian, data baru diinsertkan dengan membutuhkan 1 tahapan. Maka running time dari algoritma tersebut dalam kasus ini adalah **4**.
+
+Dalam asymptotic analysis jumlah inputan dapan disimbolkan dengan `n` dan jumlah tahapan dapat dinotasikan dengan `f(n)`. Dalam asymptotic analysis untuk melakukan membandingkan algoritma dan struktur tidak berpatokan pada hasil dari `f(n)` ketika diberikan suatu `n`, tetapi berpatokan pada pertumbuhan dari hasil `f(n)` ketika diberikan beragam nilai `n` yang berbeda-beda. 
+
+Contoh:
+Jika f(n) = $5^2$ + 6n + 12 maka besaran persen running time pada tiap ekspresi dalam fungsi tersebut adalah sebagai berikut
+|n|$5^2$|6n|12|
+|--|-----|--|--|
+|1 |21.74%|26.09%|52.17%|
+|10|87.41%|10.49%|2.09%|
+|100|98.79%|1.19%|0.02%|
+|1000|99.88%|0.12%|0.0002%|
+
+Dapat dilihat pada tabel di atas, pada ketika jumlah n adalah 1, `12` memiliki presentase running time terbesar tetapi ketika n bertambah besar maka $5n^2$ menjadi ekspresi dengan nilai presentase running time terbesar sedangkan 12 berubah dengan memiliki presentase running yang sangat kecil. Melalui kondisi tersebut, maka untuk melakukan perbandingan algoritma dan struktur data tidak dapat digunakan hanya satu nilai n saja, karena terdapat kemungkinan berubah seperti contoh di atas. 
+
