@@ -9,4 +9,46 @@ Selain itu Big O Notation juga membuang ekpresi atau konstanta yang tidak diperl
 
 ![image](https://user-images.githubusercontent.com/94579033/223043476-a8ff2239-4a2f-46c7-a6ec-d3395f9bcdaf.png)
 
-Dengan menggunakan Big O Notation kita dapat membuang konstanta atau ekspresi yang tidak diperlukan pada $f(n)$ yaitu 4 tanpa harus menginputkan satu persatu nilai n.
+Dengan menggunakan Big O Notation kita dapat membuang konstanta atau ekspresi yang tidak diperlukan pada $f(n)$ yaitu 4 tanpa harus menginputkan satu persatu nilai n. Pemilihan konstanta bernilai **6** memiliki tujuan mencari nilai dai `c.g(n)` yang akan menghasilkan nilai yang lebih besar dari `n` sehingga kondisi `g(n) >= f(n)` dapat terpenuhi dengan ditemukan juga nilai `n naught`.
+
+![](https://i0.wp.com/javaconceptoftheday.com/wp-content/uploads/2015/05/Big-O-Notation.png?w=1300)
+
+# Looping Complexity
+Pada bagian ini kita akan mencoba mencari tau kompleksitas dari looping berdasarkan kondisi yang diberikan pada looping. 
+``````C
+for(int a = 0; a <= n; a++){
+   printf("%d ", a);
+}
+``````
+Pada looping di atas, looping akan terjadi hingga nilai a sama dengan n, sehingga perulangan yang terjadi adalah sebanyak **n** kali. Untuk itu, dalam kode program di atas maka big O notationnya adalah `O(n)` atau `linear time`. Mari kita beralih ke Nested Loop.
+``````C
+for(int a = 0; a <= n; a++){
+   for(int b = 0; b <= n; b++){
+     printf("%d %d\n", a, b);
+   }
+}
+``````
+Seperti kita ketahui setiap perulangan a akan melakukan n kali perulangan b, hal tersebut berulang ulang terjadi hingga a memiliki nilai sama dengan n. Perhatikan tabel berikut:
+
+|a = 0|a = 1|a = 2|a = 3|.....|a = n|
+|-----|-----|-----|-----|-----|-----|
+|b = 0 to b = n|b = 0 to b = n|b = 0 to b = n|b = 0 to b = n|.......|b = 0 to b = n|
+------------------------------------------------------------------------------------
+Dengan demikian looping a melakukan perulangan sebanyak n kali sedangkan looping b melakukan perulangan sebanyak n kali per perulangan a sehingga output akan dilakukan sebanyakan `n x n` atau $n^2$ kali. Untuk itu Big O Notation untuk program di atas adalah O($n^2$).
+
+# IF - Else Complexity
+Selain looping, juga teradpat IF - Else complexity yang perlu diketahui cara menganilisnya. Dalam IF - Else kompleksitas dihitung dengan menjumlahkan running time test condition dengan running time terbesar milik statment di dalam IF-Else tersebut. Perhatikan contoh berikut:
+``````C
+    int a = 10 //--> 1
+    if(a = 0){ // --> 1
+        printf("hello apakabar"); // --> 1
+    }else{ // --> 1
+        for(int x = 0; x < n; x++){
+            printf("hello apakabar 2"); // --> O(n)
+        }
+    }
+``````
+Dalam program di atas terdapat 4 statement yang memiliki waktu konstan yaitu deklarasi variabel, 2 kali pengecekan kondisi, dan statement pada kondisi IF. Jika ditotalkan maka akan menghasilkan 1 + 1 + 1 + 1 = 4 yang mana hasil tersebut adalah sama dengan `O(1)` atau konstan complexity yang berarti sebuah kompleksitas yang tidak dipengaruhi oleh jumlah inputan yang diberikan dan bernilai 1. Kemudian, terdapat statement pada else berupa looping yang akan melakukan perulangan statement sejumlah n kali yang berarti running time pada bagian tersebut memiliki running time `O(n)` atau linear complexity yang bernilai n. Dengan demikian time complexity dari program di atas adalah `f(n) = n + 1`. Kemudian jika kita cari Big O Notationnya dengan cara yang telah dijelaskan di atas, maka akan menghasilkan `O(n)` atau linear complexity. 
+
+# Logarithmic Complexity
+Logarithmic atau logaritma adalah invers dari perpangkatan. Logaritma menghitung berapa pangkat yang diperlukan untuk sebuah angka menghasilkan suatu nilai. Dalam kata lain dalam logaritma `n` adalah pangkat.
