@@ -51,4 +51,25 @@ Selain looping, juga teradpat IF - Else complexity yang perlu diketahui cara men
 Dalam program di atas terdapat 4 statement yang memiliki waktu konstan yaitu deklarasi variabel, 2 kali pengecekan kondisi, dan statement pada kondisi IF. Jika ditotalkan maka akan menghasilkan 1 + 1 + 1 + 1 = 4 yang mana hasil tersebut adalah sama dengan `O(1)` atau konstan complexity yang berarti sebuah kompleksitas yang tidak dipengaruhi oleh jumlah inputan yang diberikan dan bernilai 1. Kemudian, terdapat statement pada else berupa looping yang akan melakukan perulangan statement sejumlah n kali yang berarti running time pada bagian tersebut memiliki running time `O(n)` atau linear complexity yang bernilai n. Dengan demikian time complexity dari program di atas adalah `f(n) = n + 1`. Kemudian jika kita cari Big O Notationnya dengan cara yang telah dijelaskan di atas, maka akan menghasilkan `O(n)` atau linear complexity. 
 
 # Logarithmic Complexity
-Logarithmic atau logaritma adalah invers dari perpangkatan. Logaritma menghitung berapa pangkat yang diperlukan untuk sebuah angka menghasilkan suatu nilai. Dalam kata lain dalam logaritma `n` adalah pangkat.
+Logarithmic atau logaritma adalah invers dari perpangkatan. Logaritma menghitung berapa pangkat yang diperlukan untuk sebuah angka menghasilkan suatu nilai. Dalam kata lain dalam logaritma `n` adalah pangkat seperti berikut log<sub>2</sub>(n)
+
+Kompleksitas logaritma akan dicapai ketika besar dari masalah menjadi lebih kecil. Contoh dari kompleksitas logaritma adalah sebagai berikut:
+`````C
+for(int a = 1; a <= n;){
+   a = a*2;
+}
+`````
+Pada program di atas, nilai a akan selalu dikalikan oleh 2 disetiap perulangannya sehingga menghasilkan nilai berikut:
+|iterasi 1|iterasi 2|iterasi 3|iterasi 4|.......|iterasi n|
+|-----|-----|-----|-----|-------|-----|
+|a = 1|a = 2|a = 4|a = 8|.......|a = 2<sup>k-1</sup>|
+
+Dengan begitu maka di akhir program nilai iterasi = n = 2<sup>k-1</sup> dan sehingga k = log<sub>2</sub>(n) + 1 yang mana senilai dengan O(log<sub>2</sub>n). 
+Contoh:
+``````C
+for(int a = 1; a <= 32;){
+   printf("%d\n", a);
+   a = a*2;
+}
+``````
+Dalam pemograman di atas nilai n adalah 32 maka jumlah iterasi yang berlangsung adalah sebanyak log<sub>2</sub>32 + 1 yaitu 5 + 1 = 6.
