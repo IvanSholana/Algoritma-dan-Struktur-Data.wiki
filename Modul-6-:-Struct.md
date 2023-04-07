@@ -69,21 +69,63 @@ typedef struct
 {
     char NamaLengkap[100];
     int Umur;
-    char Gender;
+    char Gender[10];
     float Nilai;
-}mahasiswa;
+} mahasiswa;
 
 // Deklarasi variabel struct
-int main(){
-    // Diberikan nilai secara langsung saat pendeklarasian
-    mahasiswa mahasiswa2 = {"Himawari Uzumaki", 10, "P", 100};
+int main()
+{
     mahasiswa mahasiswa1;
+    mahasiswa mahasiswa2 = {"Himawari Uzumaki", 10, "P", 100}; // Dideklarasikan secara langsung
     
-    // Diberikan secara terpisah
-    // Untuk menginputkan string dan char secara terpisah pada struct maka memerlukan fungsi strcpy pada library <string.h>
-    strcpy(mahasiswa1.NamaLengkap, "Boruto Raikage");
+    // Dideklarasikan secara terpisah
+    strcpy(mahasiswa1.NamaLengkap, "Rudi Tabuti"); // Untuk string dan char memerlukan bantuan strcpy()
     mahasiswa1.Umur = 21;
-    strcpy(mahasiswa1.Gender, "L");
+    strcpy(mahasiswa1.Gender, "P");
     mahasiswa1.Nilai = 100;
 }
+```
+Dalam kode di atas seluruh nilai diberikan secara langsung. Kita juga dapat memberikan nilai dengan menggunakan inputan `scanf()` seperti biasanya.
+```C
+#include <stdio.h>
+#include <string.h>
+
+typedef struct
+{
+    char NamaLengkap[100];
+    int Umur;
+    char Gender;
+    float Nilai;
+} mahasiswa;
+
+// Deklarasi variabel struct
+int main()
+{
+    mahasiswa mahasiswa1;
+    mahasiswa mahasiswa2 = {"Himawari Uzumaki", 10, "P", 100};
+
+    printf("Tuliskan nama anda : ");
+    scanf("%s", mahasiswa1.NamaLengkap);
+
+    printf("Tuliskan umur anda : ");
+    scanf("%d", &mahasiswa1.Umur);
+
+    getchar();
+    printf("Tuliskan gender anda : ");
+    scanf("%c", &mahasiswa1.Gender);
+
+    printf("Tuliskan nilai anda : ");
+    scanf("%f", &mahasiswa1.Nilai);
+
+    printf("Nama   : %s\n", mahasiswa1.NamaLengkap);
+    printf("Umur   : %d\n", mahasiswa1.Umur);
+    printf("Gender : %c\n", mahasiswa1.Gender);
+    printf("Nilai  : %.2f\n", mahasiswa1.Nilai);
+}
+```
+# Mengakses Nilai Atribute
+Untuk mengakses nilai atribute pada struct maka dapat dilakukan dengan memanggil atribute yang diinginkan pada struct dengan menggunakan tanda `(.)`. Adapun contoh dari pemanggilan nilai atribute adalah sebagai berikut:
+```C
+
 ```
