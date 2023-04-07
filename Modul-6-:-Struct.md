@@ -59,9 +59,12 @@ int main(){
     mahasiswa mahasiswa2;
 }
 ```
-# Assigment dan Akses Atribute Struct
-Untuk mengakses atribute struct entah untuk mengambil dan memberikan nilai pada atribute tersebut dapat digunakan tanda (.) kemudian diikuti nama atributenya. Perhatikan contoh berikut:
+# Assigment Atribute Struct
+Untuk memberikan nilai terhadap atribute struct dapat dilakukan dengan beberapa cara seperti contoh berikut ini:
 ```C
+#include <stdio.h>
+#include <string.h>
+
 typedef struct
 {
     char NamaLengkap[100];
@@ -72,14 +75,15 @@ typedef struct
 
 // Deklarasi variabel struct
 int main(){
+    // Diberikan nilai secara langsung saat pendeklarasian
+    mahasiswa mahasiswa2 = {"Himawari Uzumaki", 10, "P", 100};
     mahasiswa mahasiswa1;
-    mahasiswa mahasiswa2;
-
-    mahasiswa1.NamaLengkap = "Boruto Raikage";
+    
+    // Diberikan secara terpisah
+    // Untuk menginputkan string secara terpisah pada struct maka memerlukan fungsi strcpy pada library <string.h>
+    strcpy(mahasiswa1.NamaLengkap, "Boruto Raikage");
     mahasiswa1.Umur = 21;
-    mahasiswa1.Gender = 'L';
+    strcpy(mahasiswa1.Gender, "L");
     mahasiswa1.Nilai = 100;
-    // Nammun terdapat cara yang lebih simpel yaitu sebagai berikut
-    mahasiswa2 = {"Himawari Uzumaki", 10,'P',100};
 }
 ```
