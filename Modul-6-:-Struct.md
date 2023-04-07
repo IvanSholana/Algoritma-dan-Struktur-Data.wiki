@@ -227,3 +227,25 @@ int main()
     }
 }
 ``` 
+# Self Referential Structure
+Self referential structure merupakan konsep dimana atribute structure merupakan pointer yang mana atribute pointer ini nantinya akan menunjuk sebuah variabel yang memiliki tipe data struct yang sama. Contoh :
+```C
+typedef struct LinkedList2 // Jika menggunakan typedef maka perlu dituliskan nama structnya
+{
+    int a;
+    struct LinkedList2 *next; // variabel pointer dengan tipe data yang sama dengan structnya
+} LinkedList2;
+
+int main()
+{
+    LinkedList2 data_3, data_4;
+    data_3.a = 3;
+    data_3.next = &data_4; // mereferensikan memori variabel data_4
+    data_4.a = 4;
+    data_4.next = &data_3; // mereferensikan memori variabel data_3
+
+    printf("data_1 : %d %d\n", data_3.a, data_3.next->a); // mengakses nilai a pada variabel data_4 melalui variabel data_3
+    printf("data_2 : %d %d\n", data_4.a, data_4.next->a); // mengakses nilai a pada variabel data_3 melalui variabel data_4
+ }
+```
+Pada contoh di atas, pada bagian typedef perlu dituliskan nama dari strucnya karena jika tidak maka atribute di dalam struct yang memiliki tipe data sama dengan struct tersebut akan error, karena nama dari struct belum dikenali. Implementasi dari self referential structure ini adalah `linked-list` yang akan dibahas pada materi selanjutnya.
