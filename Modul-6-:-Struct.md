@@ -59,3 +59,4 @@ int main(){
     mahasiswa mahasiswa2;
 }
 ```
+# Assigment dan Akses Atribute Struct
