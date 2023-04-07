@@ -69,7 +69,7 @@ typedef struct
 {
     char NamaLengkap[100];
     int Umur;
-    char Gender[10];
+    char Gender;
     float Nilai;
 } mahasiswa;
 
@@ -78,11 +78,11 @@ int main()
 {
     mahasiswa mahasiswa1;
     mahasiswa mahasiswa2 = {"Himawari Uzumaki", 10, "P", 100}; // Dideklarasikan secara langsung
-    
+
     // Dideklarasikan secara terpisah
     strcpy(mahasiswa1.NamaLengkap, "Rudi Tabuti"); // Untuk string dan char memerlukan bantuan strcpy()
     mahasiswa1.Umur = 21;
-    strcpy(mahasiswa1.Gender, "P");
+    mahasiswa1.Gender = 'P';
     mahasiswa1.Nilai = 100;
 }
 ```
