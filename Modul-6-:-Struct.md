@@ -127,4 +127,103 @@ printf("Umur   : %d\n", mahasiswa1.Umur);
 printf("Gender : %c\n", mahasiswa1.Gender);
 printf("Nilai  : %.2f\n", mahasiswa1.Nilai);
 ```
-Pada kode program di atas untuk memanggil nilai atribute cukup gunakan `nama_struct.nama_atribute`.
+Pada kode program di atas untuk memanggil nilai atribute cukup gunakan `nama_struct.nama_atribute`. Namun, jika variabel struct adalah pointer maka pengaksesannya bukan menggunakan dot/titik tetapi arrow/panah (->).
+```C
+printf("Nama   : %s\n", mahasiswa1->NamaLengkap);
+printf("Umur   : %d\n", mahasiswa1->Umur);
+printf("Gender : %c\n", mahasiswa1->Gender);
+printf("Nilai  : %.2f\n", mahasiswa1->Nilai)
+```
+
+# Pass Struct to Function
+Selain menggunakannya pada int main, kita juga dapat melakukan pengolahan struct di dalam sebuah fungsi atau prosedur. Adapun untuk melakukan hal tersebut sama dengan melakukannya dengan menggunakan variabel. Adapun dalam mealkukan pass struct juga terdiri dari `Pass by Value` dan `Pass by Reference`
+## Pass by Value
+Dengan menggunakan pass by value maka kita perlu mengembalikan nilainya kembali menggunakan return value. Seperti fungsi biasanya, tipe data dari fungsi harus disesuaikan dengan nilai yang direturnkan yaitu struct itu sendiri. 
+Contoh : 
+```C
+#include <stdio.h>
+#include <stdlib.h>
+
+struct mahasiswa
+{
+    char NamaLengkap[100];
+    int Umur;
+    char Gender;
+    float Nilai;
+};
+
+struct mahasiswa InputData2(struct mahasiswa DataMahasiswa)
+{
+    printf("Input Nama : ");
+    scanf("%[^\n]", DataMahasiswa.NamaLengkap);
+    printf("Umur : ");
+    scanf("%d", &DataMahasiswa.Umur);
+    getchar();
+    printf("Gender : ");
+    scanf("%c", &DataMahasiswa.Gender);
+    printf("Nilai : ");
+    scanf("%f", &DataMahasiswa.Nilai);
+    return DataMahasiswa;
+}
+
+int main(){
+    struct mahasiswa mahasiswa1;
+    mahasiswa1 = InputData2(mahasiswa1);
+}
+```
+## Pass by Reference
+Jika ingin menggunakan pass by reference maka perlu dikirimkan alamat memori dari struct dan akan ditangkap oleh parameter pointer. 
+```C
+struct mahasiswa
+{
+    char NamaLengkap[100];
+    int Umur;
+    char Gender;
+    float Nilai;
+};
+
+void InputData(struct mahasiswa *DataMahasiswa)
+{
+    printf("Input Nama : ");
+    scanf("%[^\n]", DataMahasiswa->NamaLengkap);
+    printf("Umur : ");
+    scanf("%d", &DataMahasiswa->Umur);
+    getchar();
+    printf("Gender : ");
+    scanf("%c", &DataMahasiswa->Gender);
+    printf("Nilai : ");
+    scanf("%f", &DataMahasiswa->Nilai);
+}
+
+int main(){
+    struct mahasiswa mahasiswa1 = InputData(&mahasiswa1);
+}
+```
+Dapat dilihat bahwa pada kode di atas untuk mengakses nilai atrubute dari parameter `*DataMahasiswa` yang merupakan pointer menggunakan arrow operator `(->)`. 
+# Array of Structure
+Selain mendeklarasikan sebagai sebuah variabel, kita juga dapat mendekalrasikan array dengan tipe data struct yang kita buat sendiri. Dengan begitu struct tidak hanya dapat menyimpan satu jenis tipe data saja tetapi berbagai jenis tipe data sesuai dengan apa yang kita deklarasikan di dalam struct. Adapun implementasi dari array of struct dapat dilihat pada contoh berikut:
+```C
+#include <stdio.h>
+#include <string.h>
+
+struct mahasiswa
+{
+    char NamaLengkap[50];
+    int NIM;
+};
+
+int main()
+{
+    struct mahasiswa mahasiswa1[3] =
+        {
+            {"ivan sholana", 1203210030},
+            {"Annisa Sri Mulyana", 1203210031}};
+    strcpy(mahasiswa1[2].NamaLengkap, "Ruri Ambarwati");
+    mahasiswa1[2].NIM = 1203210032;
+    for (int a = 0; a < 3; a++)
+    {
+        printf("Nama Lengkap \t: %s\n", mahasiswa1[a].NamaLengkap);
+        printf("NIM \t\t: %d\n\n", mahasiswa1[a].NIM);
+    }
+}
+``` 
