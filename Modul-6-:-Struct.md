@@ -117,15 +117,14 @@ int main()
 
     printf("Tuliskan nilai anda : ");
     scanf("%f", &mahasiswa1.Nilai);
-
-    printf("Nama   : %s\n", mahasiswa1.NamaLengkap);
-    printf("Umur   : %d\n", mahasiswa1.Umur);
-    printf("Gender : %c\n", mahasiswa1.Gender);
-    printf("Nilai  : %.2f\n", mahasiswa1.Nilai);
 }
 ```
 # Mengakses Nilai Atribute
 Untuk mengakses nilai atribute pada struct maka dapat dilakukan dengan memanggil atribute yang diinginkan pada struct dengan menggunakan tanda `(.)`. Adapun contoh dari pemanggilan nilai atribute adalah sebagai berikut:
 ```C
-
+printf("Nama   : %s\n", mahasiswa1.NamaLengkap);
+printf("Umur   : %d\n", mahasiswa1.Umur);
+printf("Gender : %c\n", mahasiswa1.Gender);
+printf("Nilai  : %.2f\n", mahasiswa1.Nilai);
 ```
+Pada kode program di atas untuk memanggil nilai atribute cukup gunakan `nama_struct.nama_atribute`.
