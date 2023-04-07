@@ -80,7 +80,7 @@ int main(){
     mahasiswa mahasiswa1;
     
     // Diberikan secara terpisah
-    // Untuk menginputkan string secara terpisah pada struct maka memerlukan fungsi strcpy pada library <string.h>
+    // Untuk menginputkan string dan char secara terpisah pada struct maka memerlukan fungsi strcpy pada library <string.h>
     strcpy(mahasiswa1.NamaLengkap, "Boruto Raikage");
     mahasiswa1.Umur = 21;
     strcpy(mahasiswa1.Gender, "L");
